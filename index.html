@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guarantee Dental - عيادة الضمان لطب الأسنان</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 50px -12px rgba(14, 165, 233, 0.15);
+            border-color: #0ea5e9;
+        }
+        .service-img-container {
+            overflow: hidden;
+            height: 200px;
+        }
+        .service-card img {
+            transition: transform 0.8s ease;
+        }
+        .service-card:hover img {
+            transform: scale(1.1);
+        }
+        .doctor-card {
+            transition: all 0.5s ease;
+        }
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .doctor-img-container {
+            position: relative;
+            padding-top: 120%; 
+            overflow: hidden;
+            background-color: #f1f5f9;
+        }
+        .doctor-img-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .doctor-card:hover img {
+            transform: scale(1.08);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 10px; }
+
+        /* Thank You Message Styles */
+        #thankYouModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div id="thankYouModal">
+        <div class="bg-white p-10 rounded-[3rem] shadow-2xl max-w-md w-full mx-4 text-center transform scale-95 transition-transform duration-300">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h2 class="text-3xl font-black text-slate-900 mb-4">شكراً لك!</h2>
+            <p class="text-slate-600 font-bold mb-8 leading-relaxed">تم استلام طلب الحجز الخاص بك بنجاح. سنقوم بالتواصل معك في أقرب وقت ممكن لتأكيد الموعد.</p>
+            <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                <div id="progressLine" class="bg-sky-600 h-full w-0 transition-all duration-[3000ms] ease-linear"></div>
+            </div>
+            <p class="text-xs text-slate-400 mt-4 font-bold">جاري العودة للرئيسية...</p>
+        </div>
+    </div>
+
+    <nav class="fixed w-full glass-nav shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="#home" class="flex items-center gap-3 cursor-pointer">
+                    <svg width="45" height="45" viewBox="0 0 100 100" fill="none">
+                        <defs>
+                            <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#0369a1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M50 10C35 10 22 18 20 35C18 55 25 70 35 80C40 85 42 90 42 93H58C58 90 60 85 65 80C75 70 82 55 80 35C78 18 65 10 50 10Z" fill="url(#mainGrad)" />
+                        <path d="M35 48L45 58L65 38" stroke="#f1d592" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div class="flex flex-col mr-2">
+                        <span class="text-xl font-black text-slate-800 leading-none tracking-tight">GUARANTEE</span>
+                        <span class="text-[8px] font-bold text-amber-600 tracking-[0.3em] uppercase">Dental Center</span>
+                    </div>
+                </a>
+                <div class="hidden md:flex space-x-reverse space-x-8 font-bold">
+                    <a href="#home" class="text-slate-600 hover:text-sky-700 transition font-bold">الرئيسية</a>
+                    <a href="#services" class="text-slate-600 hover:text-sky-700 transition font-bold">خدماتنا</a>
+                    <a href="#doctors" class="text-slate-600 hover:text-sky-700 transition font-bold">أطباؤنا</a>
+                    <a href="#booking" class="bg-sky-700 text-white px-8 py-2.5 rounded-2xl hover:bg-sky-800 transition shadow-lg hover:shadow-sky-200">حجز موعد</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-gradient pt-40 pb-24 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 text-right" data-aos="fade-left" data-aos-duration="1000">
+                <h1 class="text-5xl md:text-7xl font-black text-slate-900 leading-[1.15] mb-8">
+                    ابتسامتك هى <br>
+
+                    
+                     <span class="text-sky-700">ضماننا الحقيقي</span>
+                </h1>
+                <p class="text-xl text-slate-600 mb-10 leading-relaxed max-w-xl font-medium">
+                    نجمع بين الفن الطبي وأحدث التقنيات لنمنحك الابتسامة التي طالما حلمت بها في بيئة يسودها الراحة والضمان.
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#booking" class="bg-sky-700 text-white px-12 py-5 rounded-[2rem] font-black shadow-2xl shadow-sky-200 hover:bg-sky-800 transition-all hover:-translate-y-2">ابدأ رحلتك الآن</a>
+                    <a href="#services" class="bg-white text-sky-700 border-2 border-sky-100 px-12 py-5 rounded-[2rem] font-black shadow-sm hover:bg-sky-50 transition-all">خدماتنا</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="absolute -z-10 w-full h-full bg-sky-200 rounded-full blur-[100px] opacity-30"></div>
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800" alt="العيادة" class="rounded-[4rem] shadow-2xl border-8 border-white">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-20">خدماتنا المتميزة</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <div class="service-card rounded-[3rem] bg-slate-50 overflow-hidden" data-aos="fade-up">
+                    <div class="service-img-container">
+                        <img src="https://image2url.com/r2/default/images/1774567144841-181e9400-ce6b-4f7d-877c-c4f6e0c5755e.jpg" alt="ابتسامة هوليود" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-lg font-black text-slate-900 mb-2">ابتسامة هوليود</h3>
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">Hollywood Smile</p>
+                    </div>
+                </div>
+
+                <div class="service-card rounded-[3rem] bg-slate-50 overflow-hidden" data-aos="fade-up">
+                    <div class="service-img-container">
+                        <img src="https://image2url.com/r2/default/images/1774568733247-d9608dc9-6037-4a19-bc21-cdbfebe56088.jpg" alt="فينير الأسنان" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-lg font-black text-slate-900 mb-2">فينير الأسنان</h3>
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">Dental Veneers</p>
+                    </div>
+                </div>
+
+                <div class="service-card rounded-[3rem] bg-slate-50 overflow-hidden" data-aos="fade-up">
+                    <div class="service-img-container">
+                        <img src="https://image2url.com/r2/default/images/1774568756154-eb1ea03f-6ea5-4db2-a15c-08b806ce005c.jpg" alt="زراعة الأسنان" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-lg font-black text-slate-900 mb-2">زراعة الأسنان</h3>
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">Dental Implants</p>
+                    </div>
+                </div>
+
+                <div class="service-card rounded-[3rem] bg-slate-50 overflow-hidden" data-aos="fade-up">
+                    <div class="service-img-container">
+                        <img src="https://image2url.com/r2/default/images/1774568774044-ceb09e05-106c-4695-9243-20eae5021ea9.jpg" alt="تقويم الأسنان" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-lg font-black text-slate-900 mb-2">تقويم الأسنان</h3>
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">Orthodontics</p>
+                    </div>
+                </div>
+
+                <div class="service-card rounded-[3rem] bg-slate-50 overflow-hidden" data-aos="fade-up">
+                    <div class="service-img-container">
+                        <img src="https://image2url.com/r2/default/images/1774569133851-ffe89b03-fe2e-4ecf-b36f-2a893e6912fc.jpg" alt="تبييض الأسنان" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-lg font-black text-slate-900 mb-2">تبييض الأسنان</h3>
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">Teeth whitening</p>
+                    </div>
+                </div>
+
+                <div class="service-card rounded-[3rem] bg-slate-50 overflow-hidden" data-aos="fade-up">
+                    <div class="service-img-container">
+                        <img src="https://image2url.com/r2/default/images/1774569056310-d8d1e20d-291e-4e6e-980a-fefdd3d3316d.jpg" alt="الحشوات التجميلية" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-lg font-black text-slate-900 mb-2">الحشوات التجميلية</h3>
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">Cosmetic fillings</p>
+                    </div>
+                </div>
+
+                <div class="service-card rounded-[3rem] bg-slate-50 overflow-hidden" data-aos="fade-up">
+                    <div class="service-img-container">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=500" alt="علاج الجذور" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-lg font-black text-slate-900 mb-2">علاج الجذور</h3>
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">Root canal treatment</p>
+                    </div>
+                </div>
+
+                <div class="service-card rounded-[3rem] bg-slate-50 overflow-hidden" data-aos="fade-up">
+                    <div class="service-img-container">
+                        <img src="https://images.unsplash.com/photo-1468493858157-0da44aaf1d13?auto=format&fit=crop&q=80&w=500" alt="تنظيف الأسنان" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-lg font-black text-slate-900 mb-2">تنظيف وتلميع الأسنان</h3>
+                        <p class="text-[10px] text-sky-600 font-bold uppercase">Polishing teeth</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <span class="text-sky-600 font-black tracking-widest uppercase text-sm block mb-4">نخبة المختصين</span>
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900">طاقمنا الطبي المتميز</h2>
+                <div class="w-24 h-2 bg-amber-400 mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+                
+                <div class="doctor-card bg-white rounded-[2.5rem] overflow-hidden shadow-sm border border-slate-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="doctor-img-container"><img src="https://image2url.com/r2/default/images/1774566089721-7891b5f1-7f93-4692-908e-4c52a4ecbdf5.jpg" alt="د. عمرو"></div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-xl font-black text-slate-900 mb-1">د. عمرو علي يوسف </h3>
+                        <p class="text-sky-600 text-sm font-bold">استشاري التركيبات الثابته و زراعة الأسنان</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card bg-white rounded-[2.5rem] overflow-hidden shadow-sm border border-slate-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="doctor-img-container"><img src="https://image2url.com/r2/default/images/1774565606338-6357c7aa-9985-451f-b18a-2e14b23e5631.jpg" alt="د. محمد"></div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-xl font-black text-slate-900 mb-1">د. محمد مصطفي </h3>
+                        <p class="text-sky-600 text-sm font-bold">أخصائي تقويم الأسنان</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card bg-white rounded-[2.5rem] overflow-hidden shadow-sm border border-slate-100" data-aos="fade-up" data-aos-delay="300">
+                    <div class="doctor-img-container"><img src="https://image2url.com/r2/default/images/1774566505585-c7e3c7db-3828-4d07-99b2-caefe6085244.jpg" alt="د. احمد"></div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-xl font-black text-slate-900 mb-1">د. احمد علوان </h3>
+                        <p class="text-sky-600 text-sm font-bold">خبير في زراعة الاسنان والتركيبات</p>
+                    </div>
+                </div>
+
+                <div class="doctor-card bg-white rounded-[2.5rem] overflow-hidden shadow-sm border border-slate-100" data-aos="fade-up" data-aos-delay="400">
+                    <div class="doctor-img-container"><img src="https://image2url.com/r2/default/images/1774565845829-84716dad-08f8-4035-ba61-1e29241bb108.jpg" alt="د. رغدة"></div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-xl font-black text-slate-900 mb-1">د. رغدة البغدادي</h3>
+                        <p class="text-sky-600 text-sm font-bold">أخصائية أسنان الأطفال</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="py-32 bg-sky-900 relative overflow-hidden">
+        <div class="max-w-xl mx-auto px-4 relative z-10" data-aos="flip-right">
+            <div class="bg-white p-12 rounded-[3.5rem] shadow-2xl">
+                <h2 class="text-4xl font-black text-center text-sky-950 mb-4">احجز موعدك</h2>
+                <p class="text-center text-slate-500 mb-10 font-medium">سيتم التواصل معك لتأكيد الموعد</p>
+                
+                <form id="bookingForm" action="https://formspree.io/f/xkopgrre" method="POST" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-black text-slate-700 mb-2 pr-3">الاسم بالكامل</label>
+                        <input type="text" name="الاسم" placeholder="أدخل اسمك هنا" required class="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-sky-100 focus:border-sky-500 outline-none transition-all font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-black text-slate-700 mb-2 pr-3">رقم الجوال</label>
+                        <input type="tel" name="الهاتف" placeholder="05XXXXXXXX" required class="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-sky-100 focus:border-sky-500 outline-none transition-all text-left font-bold" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-black text-slate-700 mb-2 pr-3">نوع الخدمة المطلوبة</label>
+                        <div class="relative">
+                            <select name="الخدمة" required class="w-full px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-4 focus:ring-sky-100 focus:border-sky-500 outline-none appearance-none cursor-pointer font-bold text-slate-800 transition-all">
+                                <option value="" disabled selected>اختر الخدمة...</option>
+                                <option>تجميل الاسنان (ابتسامة هوليود)</option>
+                                <option>فينير الاسنان</option>
+                                <option>زراعة الاسنان</option>
+                                <option>تقويم الاسنان</option>
+                                <option>تبيض الاسنان</option>
+                                <option>الحشوات التجميلية</option>
+                                <option>علاج الجذور</option>
+                                <option>التركيبات (التيجان)</option>
+                                <option>علاج اللثة</option>
+                                <option>علاج اسنان الاطفال</option>
+                                <option>زراعة عظام الفك</option>
+                                <option>تنظيف وتلميع الاسنان</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" id="submitBtn" class="w-full bg-sky-700 text-white py-5 rounded-2xl font-black text-xl shadow-xl hover:bg-sky-800 transition transform active:scale-95 shadow-sky-200">تأكيد طلب الحجز</button>
+                </form>
+
+                <div id="statusMessage" class="hidden text-center p-6 rounded-3xl mt-8 font-black"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 text-center md:text-right">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+                <div class="space-y-6">
+                    <h4 class="text-2xl font-black">GUARANTEE</h4>
+                    <p class="text-slate-400 font-medium">مركز GUARANTEE لطب الأسنان، رعاية فائقة بأحدث التقنيات العالمية لابتسامة تدوم.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-black mb-8 border-r-4 border-sky-600 pr-4">روابط سريعة</h4>
+                    <ul class="space-y-4 text-slate-400 font-bold">
+                        <li><a href="#home" class="hover:text-sky-500 transition-all">الرئيسية</a></li>
+                        <li><a href="#services" class="hover:text-sky-500 transition-all">خدماتنا</a></li>
+                        <li><a href="#doctors" class="hover:text-sky-500 transition-all">أطباؤنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-black mb-8 border-r-4 border-sky-600 pr-4">ساعات العمل</h4>
+                    <ul class="space-y-4 text-slate-400 font-bold">
+                        <li class="flex justify-between"><span>السبت - الخميس</span><span class="text-sky-400">12ص  - 12م</span></li>
+                        <li class="flex justify-between"><span>الجمعة</span><span class="text-amber-500"> مغلق</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-black mb-8 border-r-4 border-sky-600 pr-4">اتصل بنا</h4>
+                    <p class="text-slate-400 font-bold">01203911180</p>
+                    <p class="text-slate-400 font-bold"> الشيخ زايد ميدان جهينة,بالقرب من مول سنترادا بلازا</p>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/5 text-center text-slate-500 text-sm font-bold">
+                &copy; 2026  جميع الحقوق محفوظة. 
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true });
+
+        const form = document.getElementById('bookingForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const thankYouModal = document.getElementById('thankYouModal');
+        const progressLine = document.getElementById('progressLine');
+        const statusMessage = document.getElementById('statusMessage');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = "جاري الإرسال...";
+            statusMessage.classList.add('hidden');
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    thankYouModal.style.display = 'flex';
+                    setTimeout(() => {
+                        thankYouModal.firstElementChild.style.transform = 'scale(1)';
+                        progressLine.style.width = '100%';
+                    }, 50);
+
+                    form.reset();
+
+                    setTimeout(() => {
+                        thankYouModal.style.display = 'none';
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        progressLine.style.width = '0';
+                    }, 3000);
+
+                } else {
+                    throw new Error("حدث خطأ في الإرسال");
+                }
+            } catch (error) {
+                statusMessage.innerText = "عذراً، حدث خطأ. يرجى المحاولة مرة أخرى.";
+                statusMessage.className = "text-center p-6 rounded-3xl mt-8 font-black bg-red-50 border-2 border-red-100 text-red-700 block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "تأكيد طلب الحجز";
+            }
+        });
+    </script>
+</body>
+</html>
